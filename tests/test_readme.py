@@ -47,3 +47,10 @@ def test_visitor_counter_uses_a_service_github_can_proxy():
     assert "komarev.com" not in README
     assert ('src="https://api.visitorbadge.io/api/visitors?path=noorgx&label=VISITORS'
             '&labelColor=%23161616&countColor=%237a0f0f&style=flat-square"') in README
+
+
+def test_each_rank_badge_links_to_its_own_list():
+    for name, page in (("rankcommits", "egypt"), ("rankpublic", "egypt_public"),
+                       ("rankall", "egypt_private"), ("rankunfiltered", "egypt_unfiltered")):
+        assert re.search(rf'<a href="https://committers\.top/{page}#noorgx"><img '
+                         rf'src="https://raw\.githubusercontent\.com/noorgx/noorgx/output/{name}\.svg', README), name

@@ -182,6 +182,55 @@ def render_word(day: date) -> str:
     return frame(830, 160, "The Word", body)
 
 
+RANKING_URL = "https://committers.top/rank_only/egypt.json"
+STANDINGS = {  # card name: (label, list in the ranking file)
+    "rankcommits": ("Public commits", "user"),
+    "rankpublic": ("Public contributions", "user_public"),
+    "rankall": ("All contributions", "user_private"),
+    "rankunfiltered": ("Unfiltered commits", "user_unfiltered"),
+}
+
+
+def fetch_ranking(opener=urllib.request.urlopen) -> dict | None:
+    """The committers.top lists for Egypt, or None if the site can't be read."""
+    request = urllib.request.Request(RANKING_URL, headers={"User-Agent": "profile-cards"})
+    try:
+        with opener(request, timeout=60) as response:
+            ranking = json.load(response)
+    except (OSError, ValueError) as e:
+        print(f"Could not read committers.top: {e}", file=sys.stderr)
+        return None
+    return ranking if isinstance(ranking, dict) else None
+
+
+def standings(ranking: dict | None, login: str) -> dict[str, str]:
+    """Place on each list. A list that could not be read says "No word", never "Unranked"."""
+    places = {}
+    for name, (_, key) in STANDINGS.items():
+        users = (ranking or {}).get(key)
+        if not isinstance(users, list):
+            places[name] = "No word"
+            continue
+        logins = [str(user).lower() for user in users]
+        places[name] = f"#{logins.index(login.lower()) + 1}" if login.lower() in logins else "Unranked"
+    return places
+
+
+def render_standing(label: str, place: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="407" height="64" viewBox="0 0 407 64" '
+        f'role="img" aria-label="{esc(f"{label}, Egypt: {place}")}">'
+        f"<style>{STYLE}</style>"
+        f'<rect x="0.5" y="0.5" width="406" height="63" fill="{INK}" stroke="{LINE}"/>'
+        f'<rect width="3" height="64" fill="{BLOOD}"/>'
+        f'<g class="in" {delay(0)}>'
+        f'<text x="18" y="25" class="s">EGYPT</text>'
+        f'<text x="18" y="47" class="l">{esc(label.upper())}</text>'
+        f'<text x="389" y="41" text-anchor="end" class="big don" style="font-size:26px">{esc(place)}</text>'
+        f"</g></svg>"
+    )
+
+
 EVENTS_URL = "https://api.github.com/users/{login}/events/public?per_page=100"
 MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 
@@ -340,6 +389,7 @@ def main(argv: list[str] | None = None, opener=urllib.request.urlopen, today: da
         sys.exit("GITHUB_TOKEN is not set.")
     today = today or date.today()
     stats = summarize(fetch(args.user, token, opener), today)
+    places = standings(fetch_ranking(opener), args.user)
     moves = summarize_events(fetch_events(args.user, token, opener))
     cards = {
         "moves.svg": render_moves(moves),
@@ -348,6 +398,8 @@ def main(argv: list[str] | None = None, opener=urllib.request.urlopen, today: da
         "honours.svg": render_honours(stats),
         "word.svg": render_word(today),
     }
+    for name, (label, _) in STANDINGS.items():
+        cards[f"{name}.svg"] = render_standing(label, places[name])
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name, svg in cards.items():

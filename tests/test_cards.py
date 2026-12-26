@@ -143,7 +143,9 @@ def test_main_writes_every_card(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_TOKEN", "tok")
     opener = opener_returning({"data": {"user": USER}})
     assert cards.main(["--user", "noorgx", "--out", str(tmp_path)], opener=opener, today=date(2026, 9, 24)) == 0
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["honours.svg", "languages.svg", "moves.svg", "record.svg", "word.svg"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "honours.svg", "languages.svg", "moves.svg", "rankall.svg", "rankcommits.svg", "rankpublic.svg",
+        "rankunfiltered.svg", "record.svg", "word.svg"]
     assert opener.request.get_header("Authorization") == "Bearer tok"
 
 
@@ -183,7 +185,7 @@ def test_main_uses_partial_data_when_one_field_is_refused(tmp_path, monkeypatch)
     user["repositoriesContributedTo"] = None
     payload = {"data": {"user": user}, "errors": [{"path": ["user", "repositoriesContributedTo"], "message": "Resource not accessible by integration"}]}
     assert cards.main(["--user", "noorgx", "--out", str(tmp_path)], opener=opener_returning(payload), today=date(2026, 9, 24)) == 0
-    assert len(list(tmp_path.iterdir())) == 5
+    assert len(list(tmp_path.iterdir())) == 9
 
 
 def test_record_says_past_year_and_matches_streak_card_height():
@@ -272,3 +274,39 @@ def test_moves_are_listed_newest_first_after_choosing_them():
     events = [event("WatchEvent", "s/new", "2026-09-24T10:00:00Z"),
               event("ForkEvent", "f/old", "2026-08-31T10:00:00Z")]
     assert [repo for _, _, repo in cards.summarize_events(events)] == ["s/new", "f/old"]
+
+
+RANKING = {"title": "Egypt", "user": ["a", "NoorGX"], "user_public": ["noorgx"],
+           "user_private": ["a", "b", "noorgx"], "user_unfiltered": ["a", "b"]}
+
+
+def test_standings_give_the_place_on_each_list():
+    assert cards.standings(RANKING, "noorgx") == {
+        "rankcommits": "#2", "rankpublic": "#1", "rankall": "#3", "rankunfiltered": "Unranked"}
+
+
+def test_standings_do_not_claim_unranked_when_the_site_is_down():
+    assert set(cards.standings(None, "noorgx").values()) == {"No word"}
+    assert cards.standings({"user": ["noorgx"]}, "noorgx")["rankall"] == "No word"
+
+
+def test_standing_badge_shows_the_list_and_the_place():
+    svg = cards.render_standing("Public commits", "#13")
+    body = text_of(svg)
+    for needle in ("PUBLIC COMMITS", "EGYPT", "#13"):
+        assert needle in body
+    assert all(ord(ch) < 0x2190 for ch in svg)
+
+
+def test_ranking_request_does_not_carry_the_github_token():
+    opener = opener_returning(RANKING)
+    assert cards.fetch_ranking(opener) == RANKING
+    assert opener.request.full_url == "https://committers.top/rank_only/egypt.json"
+    assert not opener.request.has_header("Authorization")
+
+
+def test_fetch_ranking_survives_an_outage():
+    def broken(request, timeout=None):
+        raise OSError("down")
+    assert cards.fetch_ranking(broken) is None
+    assert cards.fetch_ranking(opener_returning(["not", "a", "ranking"])) is None
