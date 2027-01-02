@@ -96,26 +96,26 @@ building systems that are reliable, scalable and secure, and I deliver clean, we
 
 <h3 align="center">THE HIT LIST</h3>
 
-<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/snake.svg?v=268" alt="A snake eating the contribution graph" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/snake.svg?v=269" alt="A snake eating the contribution graph" width="100%" /></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/moves.svg?v=268" alt="Last Moves" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/moves.svg?v=269" alt="Last Moves" width="100%" /></p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/noorgx/noorgx/output/record.svg?v=268" alt="The Record" width="49%" />
+<img src="https://raw.githubusercontent.com/noorgx/noorgx/output/record.svg?v=269" alt="The Record" width="49%" />
 <img src="https://streak-stats.demolab.com/?user=noorgx&background=0b0b0b&ring=a31515&fire=a31515&currStreakNum=e8e2d6&sideNums=e8e2d6&currStreakLabel=a31515&sideLabels=e8e2d6&dates=8a8378&stroke=2a2a2a&hide_border=true" alt="Streak" width="49%" />
 </p>
-<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/languages.svg?v=268" alt="Weapons of Choice" width="49%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/languages.svg?v=269" alt="Weapons of Choice" width="49%" /></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/honours.svg?v=268" alt="Honours" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/honours.svg?v=269" alt="Honours" width="100%" /></p>
 
 <p align="center">
-<a href="https://committers.top/egypt#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankcommits.svg?v=268" alt="Egypt rank, public commits" width="49%" /></a>
-<a href="https://committers.top/egypt_public#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankpublic.svg?v=268" alt="Egypt rank, public contributions" width="49%" /></a>
-<a href="https://committers.top/egypt_private#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankall.svg?v=268" alt="Egypt rank, all contributions" width="49%" /></a>
-<a href="https://committers.top/egypt_unfiltered#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankunfiltered.svg?v=268" alt="Egypt rank, unfiltered commits" width="49%" /></a>
+<a href="https://committers.top/egypt#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankcommits.svg?v=269" alt="Egypt rank, public commits" width="49%" /></a>
+<a href="https://committers.top/egypt_public#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankpublic.svg?v=269" alt="Egypt rank, public contributions" width="49%" /></a>
+<a href="https://committers.top/egypt_private#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankall.svg?v=269" alt="Egypt rank, all contributions" width="49%" /></a>
+<a href="https://committers.top/egypt_unfiltered#noorgx"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/rankunfiltered.svg?v=269" alt="Egypt rank, unfiltered commits" width="49%" /></a>
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/word.svg?v=268" alt="Quote of the day" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/noorgx/noorgx/output/word.svg?v=269" alt="Quote of the day" width="100%" /></p>
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%" /></p>
 
