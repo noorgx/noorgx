@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="407" height="64" viewBox="0 0 407 64" role="img" aria-label="All contributions, Egypt: #17"><style>
+  .t { font: 700 15px Georgia, 'Times New Roman', serif; fill: #a31515; letter-spacing: 4px; }
+  .l { font: 400 15px Georgia, 'Times New Roman', serif; fill: #e8e2d6; }
+  .n { font: 700 15px 'Courier New', monospace; fill: #e8e2d6; }
+  .s { font: 400 11px 'Courier New', monospace; fill: #8a8378; letter-spacing: 2px; }
+  .big { font: 700 20px Georgia, 'Times New Roman', serif; fill: #e8e2d6; }
+  .don { fill: #a31515; }
+  .q { font: italic 400 19px Georgia, 'Times New Roman', serif; fill: #e8e2d6; }
+  .in { opacity: 0; animation: in 0.6s ease-out forwards; }
+  .bar { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow 1s ease-out forwards; }
+  .rule { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.2s ease-out forwards; }
+  @keyframes in { to { opacity: 1; } }
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .cur { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+</style><rect x="0.5" y="0.5" width="406" height="63" fill="#161616" stroke="#2a2a2a"/><rect width="3" height="64" fill="#a31515"/><g class="in" style="animation-delay:0.30s"><text x="18" y="25" class="s">EGYPT</text><text x="18" y="47" class="l">ALL CONTRIBUTIONS</text><text x="389" y="41" text-anchor="end" class="big don" style="font-size:26px">#17</text></g></svg>
